@@ -6,36 +6,119 @@ public class Graph {
     private Node goal;
     private Node current;
     public Graph(){
-        Node n1 = new Node("n1",0,6);
-        Node n2 = new Node("n2",1,0);
-        Node n3 = new Node("n3",9,1);
-        Node n4 = new Node("n4",4,5);
-        Node n5 = new Node("n5",2,9);
-        Node n6 = new Node("n6",7,10);
-        n1.addEdge(n2,3);
-        n1.addEdge(n3,1);
-        n2.addEdge(n1,3);
-        n2.addEdge(n5,8);
-        n3.addEdge(n1,1);
-        n3.addEdge(n4,2);
-        n4.addEdge(n3,2);
-        n4.addEdge(n5,2);
-        n4.addEdge(n6,3);
-        n5.addEdge(n2,8);
-        n5.addEdge(n4,2);
-        n5.addEdge(n6,7);
-        this.graphNodes.add(n1);
-        this.graphNodes.add(n2);
-        this.graphNodes.add(n3);
-        this.graphNodes.add(n4);
-        this.graphNodes.add(n5);
-        this.graphNodes.add(n6);
-        this.goal = n6;
-        this.current = n1;
+        Node sci = new Node("Science Building",8,16);
+        Node bit = new Node("Business and IT Building",10,18);
+        Node erc = new Node("Energy Research Centre",10,20);
+        Node sha = new Node("Shawenjigewining Hall",10,22);
+        Node ace = new Node("ACE",3,23);
+        Node eng = new Node("OPG Engineering Building",4,23);
+        Node crwc = new Node("Campus Recreation and Wellness Centre",2,16);
+        Node lib = new Node("Library",7,22);
+        Node a24 = new Node("Aisle 24",6,21);
+        Node u5 = new Node("U5 Building",4,26);
+        Node sirc = new Node("Software Informatics and Research Centre",4,30);
+        Node cfh = new Node("Campus Field House",4,32);
+        Node cc = new Node("Campus Corners",16,27);
+        Node cic = new Node("Campus Ice Centre",8,35);
+        Node f1 = new Node("Founders 1 Parking Lot",12,20);
+        Node f2 = new Node("Founders 2 Parking Lot",8,26);
+        Node f3 = new Node("Founders 3 Parking Lot",8,33);
+        Node f4 = new Node("Founders 4 Parking Lot",5,31);
+        Node tims = new Node("Tim Horton's",7,14);
+        Node up = new Node("University Pavilion",2,12);
+        Node wv1 = new Node("West Village Residence Building 1",0,10);
+        Node wv2 = new Node("West Village Residence Building 2",0,12);
+        Node sv = new Node("South Village Residence",6,6);
+        Node s = new Node("Starbucks",8,8);
+        Node bs1 = new Node("Conlin @ Founders Bus Stop",11,29);
+        Node bs2 = new Node("Bus Loop",8,12);
+        Node vasos = new Node("Vaso's Field",8,31);
+        Node c3 = new Node("Commencement 3 Parking Lot",8,3);
+        sci.addEdge(tims,4);
+        sci.addEdge(crwc,6);
+        sci.addEdge(bit,3);
+        sci.addEdge(lib,8);
+        bit.addEdge(lib,6);
+        bit.addEdge(erc,2);
+        bit.addEdge(f1,6);
+        erc.addEdge(lib,4);
+        erc.addEdge(sha,2);
+        erc.addEdge(f1,4);
+        sha.addEdge(lib,3);
+        sha.addEdge(f1,2);
+        sha.addEdge(f2,5);
+        lib.addEdge(a24,2);
+        lib.addEdge(f2,6);
+        lib.addEdge(eng,4);
+        eng.addEdge(f2,8);
+        eng.addEdge(ace,1);
+        eng.addEdge(u5,5);
+        u5.addEdge(f2,6);
+        u5.addEdge(sirc,8);
+        sirc.addEdge(bs1,10);
+        sirc.addEdge(f4,2);
+        sirc.addEdge(cfh,4);
+        cfh.addEdge(f4,2);
+        cfh.addEdge(f3,7);
+        cfh.addEdge(vasos,8);
+        cic.addEdge(f3,3);
+        bs1.addEdge(vasos,5);
+        bs1.addEdge(cc,9);
+        tims.addEdge(crwc,7);
+        tims.addEdge(bs2,3);
+        tims.addEdge(sv,12);
+        crwc.addEdge(wv1,5);
+        crwc.addEdge(up,8);
+        up.addEdge(sv,11);
+        up.addEdge(wv2,7);
+        bs2.addEdge(s,5);
+        s.addEdge(c3,11);
+        f3.addEdge(vasos,6);
+        f4.addEdge(vasos,8);
+        this.graphNodes.add(sci);
+        this.graphNodes.add(bit);
+        this.graphNodes.add(erc);
+        this.graphNodes.add(sha);
+        this.graphNodes.add(lib);
+        this.graphNodes.add(eng);
+        this.graphNodes.add(ace);
+        this.graphNodes.add(u5);
+        this.graphNodes.add(sirc);
+        this.graphNodes.add(crwc);
+        this.graphNodes.add(a24);
+        this.graphNodes.add(up);
+        this.graphNodes.add(cfh);
+        this.graphNodes.add(vasos);
+        this.graphNodes.add(cic);
+        this.graphNodes.add(tims);
+        this.graphNodes.add(s);
+        this.graphNodes.add(wv1);
+        this.graphNodes.add(wv2);
+        this.graphNodes.add(sv);
+        this.graphNodes.add(c3);
+        this.graphNodes.add(cc);
+        this.graphNodes.add(bs1);
+        this.graphNodes.add(bs2);
+        this.graphNodes.add(f1);
+        this.graphNodes.add(f2);
+        this.graphNodes.add(f3);
+        this.graphNodes.add(f4);
+        this.goal = cic;
+        this.current = sv;
     }
 
     public ArrayList<Node> getNodes(){
         return this.graphNodes;
+    }
+
+    public void setGoalNode(String name){
+        Node goalNode = findNode(name);
+        if (goalNode != null){
+            this.goal = goalNode;
+        }
+        else{
+            return;
+        }
     }
 
     public Node getGoalNode(){

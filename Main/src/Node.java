@@ -4,7 +4,7 @@ public class Node {
     private String name;
     private int x;
     private int y;
-    private ArrayList<Node> edges = new ArrayList<Node>();
+    ArrayList<Node> edges = new ArrayList<Node>();
     private ArrayList<Integer> weights = new ArrayList<Integer>();
 
     public Node(String name, int x, int y){
@@ -28,7 +28,9 @@ public class Node {
     public void addEdge(Node node, Integer weight){
         this.name = name;
         this.edges.add(node);
+        node.edges.add(this);
         this.weights.add(weight);
+        node.weights.add(weight);
     }
 
     public ArrayList<Node> getEdgeList(){
