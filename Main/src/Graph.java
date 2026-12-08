@@ -154,7 +154,7 @@ public class Graph {
 
     public void randomizeGoalNode(){
         Random rng = new Random();
-        this.goal = graphNodes.get(rng.nextInt(graphNodes.size() - 1));
+        this.goal = graphNodes.get(rng.nextInt(graphNodes.size()));
     }
 
     public Node getGoalNode(){
@@ -167,7 +167,7 @@ public class Graph {
 
     public void randomizeCurrentNode(){
         Random rng = new Random();
-        this.current = graphNodes.get(rng.nextInt(graphNodes.size() - 1));
+        this.current = graphNodes.get(rng.nextInt(graphNodes.size()));
     }
 
     public Node getCurrentNode(){
@@ -181,5 +181,15 @@ public class Graph {
             }
         }
         return null;
+    }
+
+    public void randomizeEdgeDeletion(){
+       Random rng = new Random();
+       Node currentNode = this.current;
+       for (int i = rng.nextInt(20); i > 0; i--){
+           randomizeCurrentNode();
+           this.current.deleteEdge(this.current.getEdge(rng.nextInt(this.current.getEdgeList().size())));
+       }
+       this.current = currentNode;
     }
 }

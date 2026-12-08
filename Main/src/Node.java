@@ -52,4 +52,9 @@ public class Node {
     public String toString(){
         return this.name;
     }
+
+    public void deleteEdge(Node node){
+        this.edges.remove(node);
+        node.edges.remove(this);
+    }
 }
