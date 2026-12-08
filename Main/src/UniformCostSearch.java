@@ -19,6 +19,13 @@ public class UniformCostSearch {
             }
             toExplore.remove(current);// removes nodes that have been explored
             if (current == goal) {// checks if the node were checking is the goal
+                ArrayList<Node> path = new ArrayList<>();
+                Node step = goal;
+                while (step != null) {// the start has no came from, so this ends there
+                    path.addFirst(step);// add at the front so it reads start to goal
+                    step = cameFrom.get(step);
+                }
+                System.out.println("Path: " + path);
                 System.out.println("Total cost: " + cost.get(current));//prints cost to reach this goal
                 return;//stops once we found goal
             }
