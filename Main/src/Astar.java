@@ -36,7 +36,7 @@ public class Astar {
 
             // take it out of the fringe and print it so we can see each step
             fringe.remove(best);
-            System.out.println("Expanding " + best.getName() + " (g = " + g.get(best) + ")");
+            System.out.println("Expanding " + best.getName() + " (g = " + g.get(best) + ")," + "(h = " + Heuristic.h(best,goal) + ")");
 
             // step 2: if this node is the goal we are done, g is the total cost of the path
             if (best == goal) {

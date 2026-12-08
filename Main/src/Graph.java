@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Random;
 
 public class Graph {
     private ArrayList<Node> graphNodes = new ArrayList<Node>();
@@ -121,12 +122,22 @@ public class Graph {
         }
     }
 
+    public void randomizeGoalNode(){
+        Random rng = new Random();
+        this.goal = graphNodes.get(rng.nextInt(graphNodes.size() - 1));
+    }
+
     public Node getGoalNode(){
         return this.goal;
     }
 
     public void setCurrentNode(Node node){
         this.current = node;
+    }
+
+    public void randomizeCurrentNode(){
+        Random rng = new Random();
+        this.current = graphNodes.get(rng.nextInt(graphNodes.size() - 1));
     }
 
     public Node getCurrentNode(){

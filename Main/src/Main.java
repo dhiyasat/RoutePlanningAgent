@@ -6,7 +6,11 @@ import java.util.Arrays;
 public class Main {
     public static void main(String[] args) {
         Graph map = new Graph();
+        System.out.println("UCS:");
+        UniformCostSearch.search(map.getCurrentNode(),map.getGoalNode());
+        System.out.println("Greedy:");
         GreedySearch.search(map);
+        System.out.println("A*:");
         Astar.search(map);
     }
 }
