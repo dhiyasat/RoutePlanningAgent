@@ -116,9 +116,9 @@ public class RouteVisualizer extends JFrame {
         }
 
         private static int score(Node node, Node goal, Map<Node, Integer> cost, String algorithm) {
-            int h = Heuristic.h(node, goal);
-            if (algorithm.equals("Greedy Best-First Search")) return h;
-            if (algorithm.equals("A* Search")) return cost.get(node) + h;
+            double h = Heuristic.h(node, goal);
+            if (algorithm.equals("Greedy Best-First Search")) return (int) h;
+            if (algorithm.equals("A* Search")) return (int) (cost.get(node) + h);
             return cost.get(node); // Uniform Cost Search
         }
     }
